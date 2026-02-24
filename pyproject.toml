@@ -1,0 +1,30 @@
+[project]
+name = "llm-agent-systems-curriculum-poc"
+version = "0.1.0"
+description = "Production-oriented LLM agent systems curriculum labs (router/supervisor patterns, tracing, debugging)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "pydantic>=2.6",
+  "typer>=0.12",
+  "rich>=13.7",
+  "networkx>=3.2",
+  "langgraph>=0.2.0",
+  "crewai>=0.55.0",
+  "langsmith>=0.1.0",
+  "openinference-instrumentation>=0.1.0",
+  "arize-phoenix>=4.0.0"
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.2", "ruff>=0.5", "jupyter>=1.0"]
+
+[project.scripts]
+agent-poc = "agent_curriculum_poc.run_demo:app"
+
+[tool.ruff]
+line-length = 100
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
